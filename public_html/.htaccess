@@ -1,0 +1,199 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://flovamedia.com%{REQUEST_URI} [L,R=301]
+RewriteRule ^(es|en)(/.*)?$ / [R=301,L,NC]
+RewriteRule ^SEO-Opt-In\.html$     /ebook-seo        [R=301,L,NC]
+RewriteRule ^google-opt-In\.html$  /ebook-google-ads [R=301,L,NC]
+RewriteRule ^opt-fb\.html$         /ebook-facebook   [R=301,L,NC]
+
+# /ebook genérico -> ebook de páginas de aterrizaje
+RewriteRule ^ebook(\.html)?/?$ /ebook-paginas-de-aterrizaje [R=301,L,NC]
+
+RewriteRule ^blog\.html$ /blog/ [R=301,L,NC]
+
+RewriteRule ^servicios/google-ads/?$      /google-ads                    [R=301,L,NC]
+RewriteRule ^ebook-googleads/?$           /ebook-google-ads              [R=301,L,NC]
+RewriteRule ^guias-marketing-digital/?$   /blog/                         [R=301,L,NC]
+RewriteRule ^blog/facebook-ads-para-energia-solaro/?$ /blog/facebook-ads-para-energia-solar [R=301,L,NC]
+# Ebooks escritos con "E" mayúscula y sin .html (sin [NC]: las minúsculas son las buenas)
+RewriteRule ^Ebook-facebook/?$            /ebook-facebook                [R=301,L]
+RewriteRule ^Ebook-seo/?$                 /ebook-seo                     [R=301,L]
+RewriteRule ^Ebook-aterrizaje/?$          /ebook-paginas-de-aterrizaje   [R=301,L]
+
+# (NUEVO sep-2026) Carpetas de trabajo que no deben ser públicas (contenido duplicado).
+# Lo ideal es borrarlas del servidor; mientras tanto responden 404.
+RewriteRule ^(\.vscode|desactivadas)(/|$) - [R=404,L,NC]
+
+# Enlace roto a la ayuda de Facebook (se escribió sin https://facebook.com y
+# se volvió una URL interna). Lo mandamos a su destino real.
+RewriteRule ^business/help/([0-9]+)/?$ https://www.facebook.com/business/help/$1 [R=301,L]
+
+###############################################################################
+# SITEMAPS — se generan con sitemap.php pero se sirven como .xml
+###############################################################################
+RewriteRule ^sitemap\.xml$          /sitemap.php            [L]
+RewriteRule ^sitemap-paginas\.xml$  /sitemap.php?s=paginas  [L]
+RewriteRule ^sitemap-blog\.xml$     /sitemap.php?s=blog     [L]
+
+###############################################################################
+# Raiz
+###############################################################################
+DirectoryIndex index.html index.php
+
+###############################################################################
+# 3. Normalización de barra final
+#    /seo/ -> /seo  · evita que Google indexe dos versiones de la misma página.
+#    El !-d protege las carpetas reales (ej. /img/, /blog/ si es índice).
+###############################################################################
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+###############################################################################
+# Reglas
+###############################################################################
+
+# Oculta index.html / index.php en raíz (ACTUALIZADO: ahora cubre también
+# index.php y solo actúa si el visitante lo escribió, para evitar bucles con
+# DirectoryIndex)
+RewriteCond %{THE_REQUEST} \s/+index\.(html|php)[\s?] [NC]
+RewriteRule ^index\.(html|php)$ / [R=301,L]
+
+# Oculta contacto.html (si lo usas aparte del formulario)
+RewriteRule ^contactoform/?$ contacto.html [L]
+RewriteCond %{THE_REQUEST} /contacto\.html [NC]
+RewriteRule ^contacto\.html$ /contactoform [R=301,L]
+
+# Oculta contac-es.html (formulario)
+RewriteRule ^sesion-de-estrategia-de-45-minutos/?$ contac-es.html [L]
+RewriteCond %{THE_REQUEST} /contac-es\.html [NC]
+RewriteRule ^contac-es\.html$ /sesion-de-estrategia-de-45-minutos [R=301,L]
+
+# Oculta páginas legales
+RewriteRule ^sobre-nosotros/?$ sobre-nosotros.html [L]
+RewriteCond %{THE_REQUEST} /sobre-nosotros\.html [NC]
+RewriteRule ^sobre-nosotros\.html$ /sobre-nosotros [R=301,L]
+
+RewriteRule ^terminos-de-uso/?$ terminos-de-uso.html [L]
+RewriteCond %{THE_REQUEST} /terminos-de-uso\.html [NC]
+RewriteRule ^terminos-de-uso\.html$ /terminos-de-uso [R=301,L]
+
+RewriteRule ^politicas-de-privacidad/?$ politicas-de-privacidad.html [L]
+RewriteCond %{THE_REQUEST} /politicas-de-privacidad\.html [NC]
+RewriteRule ^politicas-de-privacidad\.html$ /politicas-de-privacidad [R=301,L]
+
+# Páginas de servicio
+RewriteRule ^facebook/?$ facebook.html [L]
+RewriteCond %{THE_REQUEST} /facebook\.html [NC]
+RewriteRule ^facebook\.html$ /facebook [R=301,L]
+
+RewriteRule ^google-ads/?$ google-ads.html [L]
+RewriteCond %{THE_REQUEST} /google-ads\.html [NC]
+RewriteRule ^google-ads\.html$ /google-ads [R=301,L]
+
+RewriteRule ^seo/?$ seo.html [L]
+RewriteCond %{THE_REQUEST} /seo\.html [NC]
+RewriteRule ^seo\.html$ /seo [R=301,L]
+
+RewriteRule ^paginas-de-aterrizaje/?$ ads.html [L]
+RewriteCond %{THE_REQUEST} /ads\.html [NC]
+RewriteRule ^ads\.html$ /paginas-de-aterrizaje [R=301,L]
+
+RewriteRule ^agenda/?$ agenda.html [L]
+RewriteCond %{THE_REQUEST} /agenda\.html [NC]
+RewriteRule ^agenda\.html$ /agenda [R=301,L]
+
+RewriteRule ^ebook-facebook/?$ Ebook-facebook.html [L]
+RewriteCond %{THE_REQUEST} /Ebook-facebook\.html [NC]
+RewriteRule ^Ebook-facebook\.html$ /ebook-facebook [R=301,L,NC]
+
+RewriteRule ^ebook-google-ads/?$ Ebook-googleads.html [L]
+RewriteCond %{THE_REQUEST} /Ebook-googleads\.html [NC]
+RewriteRule ^Ebook-googleads\.html$ /ebook-google-ads [R=301,L,NC]
+
+RewriteRule ^ebook-seo/?$ Ebook-seo.html [L]
+RewriteCond %{THE_REQUEST} /Ebook-seo\.html [NC]
+RewriteRule ^Ebook-seo\.html$ /ebook-seo [R=301,L,NC]
+
+RewriteRule ^ebook-paginas-de-aterrizaje/?$ Ebook-aterrizaje.html [L]
+RewriteCond %{THE_REQUEST} /Ebook-aterrizaje\.html [NC]
+RewriteRule ^Ebook-aterrizaje\.html$ /ebook-paginas-de-aterrizaje [R=301,L,NC]
+RewriteRule ^ebook-aterrizaje/?$ /ebook-paginas-de-aterrizaje [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+blog/index\.(php|html)[\s?] [NC]
+RewriteRule ^blog/index\.(php|html)$ /blog/ [R=301,L]
+
+# 5a. Redirige la versión .php a la URL limpia (301, una sola vez)
+RewriteCond %{THE_REQUEST} \s/+blog/([^\s?]+)\.php[\s?] [NC]
+RewriteRule ^blog/(.+)\.php$ /blog/$1 [R=301,L]
+
+# 5b. Sirve internamente el .php cuando llega la URL limpia
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/blog/$1.php -f
+RewriteRule ^blog/([A-Za-z0-9_-]+)/?$ blog/$1.php [L]
+
+###############################################################################
+# NOINDEX PARA PÁGINAS QUE DEBEN SEGUIR FUNCIONANDO (NUEVO)
+#    No están en la lista de indexables, pero redirigirlas rompería algo:
+#    términos de uso (obligación legal), el formulario de sesión de estrategia
+#    y la página 404. Siguen accesibles; Google solo deja de indexarlas.
+###############################################################################
+<IfModule mod_headers.c>
+    <FilesMatch "^(terminos-de-uso|contac-es|404)\.html$">
+        Header set X-Robots-Tag "noindex, follow"
+    </FilesMatch>
+</IfModule>
+
+###############################################################################
+# Seguridad básica
+###############################################################################
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(config\.php|db\.php|settings\.php)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
+
+<LimitExcept GET POST HEAD>
+    Require all denied
+</LimitExcept>
+
+AddDefaultCharset UTF-8
+
+# Página de error personalizada
+ErrorDocument 404 /404.html
+
+###############################################################################
+# RENDIMIENTO Y SEGURIDAD (NUEVO sep-2026)
+###############################################################################
+
+# HSTS: el navegador siempre entra por HTTPS (sin includeSubDomains para no
+# afectar subdominios que no tengan certificado)
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Compresión de texto (HTML, CSS, JS, JSON, SVG, XML)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Caché del navegador para archivos estáticos. Las páginas HTML no se cachean
+# para que los cambios se vean de inmediato.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                 "access plus 1 week"
+    ExpiresByType application/javascript   "access plus 1 week"
+    ExpiresByType text/javascript          "access plus 1 week"
+    ExpiresByType image/png                "access plus 6 months"
+    ExpiresByType image/jpeg               "access plus 6 months"
+    ExpiresByType image/webp               "access plus 6 months"
+    ExpiresByType image/svg+xml            "access plus 6 months"
+    ExpiresByType image/x-icon             "access plus 6 months"
+    ExpiresByType video/mp4                "access plus 6 months"
+    ExpiresByType font/woff2               "access plus 1 year"
+    ExpiresByType text/html                "access plus 0 seconds"
+</IfModule>

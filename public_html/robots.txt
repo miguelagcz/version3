@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /includes/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /config.php
+Disallow: /db.php
+Disallow: /submit.php
+Disallow: /blog/_articulos.php
+
+Sitemap: https://flovamedia.com/sitemap.xml
